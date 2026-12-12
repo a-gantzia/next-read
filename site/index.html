@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Next Read: book recommendations from 6 million ratings</title>
+  <meta name="description" content="Pick a few books you loved and get personal recommendations from a model trained on 6 million Goodreads ratings. Runs entirely in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Next Read</h1>
+    <p class="lede">Pick a few books you loved. A model trained on <strong>6 million ratings</strong> from 53,000 readers finds what to read next.</p>
+  </header>
+
+  <main>
+    <section class="picker" aria-label="Books you loved">
+      <div class="search">
+        <input id="search" type="search" autocomplete="off" placeholder="Search a book or author you loved…" aria-label="Search books" />
+        <ul id="suggestions" role="listbox" hidden></ul>
+      </div>
+      <div id="picked" class="picked" aria-live="polite"></div>
+      <p id="hint" class="hint">Or start from a few favourites:</p>
+      <div id="starters" class="starters"></div>
+    </section>
+
+    <section id="controls" class="controls" hidden>
+      <label class="slider">
+        <span>Crowd favourites</span>
+        <input id="novelty" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Popular versus hidden gems" />
+        <span>Hidden gems</span>
+      </label>
+      <label class="check"><input id="hideSeries" type="checkbox" checked /> Skip other books in series I picked</label>
+      <button id="share" class="ghost" type="button">Copy link to these picks</button>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <p>The model is <a href="https://arxiv.org/abs/1905.03375">EASE</a>, a linear item-to-item recommender with a closed-form solution, trained on the <a href="https://github.com/zygmuntz/goodbooks-10k">goodbooks-10k</a> ratings (a 4 or 5 counts as a like). Each book keeps its 60 strongest links to other books, so the whole model is 3.6 MB and runs in your browser: nothing you pick leaves this page.</p>
+      <p>On 5,337 readers it never saw, given half their liked books, it puts <strong>44%</strong> of the hidden half in its top 20, against <strong>13%</strong> for a most-popular list. With only 3 books to go on it finds <strong>18%</strong>, against 12%.</p>
+      <p><a href="https://github.com/a-gantzia/next-read">Code, training pipeline and evaluation on GitHub</a></p>
+    </section>
+  </main>
+
+  <footer>
+    Built by <a href="https://a-gantzia.github.io/">Angel Gantzia</a>. Data: goodbooks-10k by Zygmunt Zając, CC BY-SA 4.0. Covers and links: Goodreads.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
