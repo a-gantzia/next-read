@@ -20,7 +20,7 @@
   background: #1d1b2e; color: #ece9ff; font: 400 13.5px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   box-shadow: 0 14px 40px rgba(10, 8, 30, .35); border: 1px solid #3a3560;
 }
-.xp-pop p { margin: 0 0 8px; }
+.xp-pop p { margin: 0 0 8px; white-space: pre-line; }
 .xp-pop p:last-child { margin: 0; }
 .xp-pop strong { color: #fff; }
 
