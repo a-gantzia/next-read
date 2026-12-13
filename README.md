@@ -46,13 +46,15 @@ from 400 MB to **3.6 MB**, small enough to ship to a phone.
 
 ```bash
 make train    # clones goodbooks-10k, trains, evaluates, exports site/data, ~1 minute
+make lint     # ruff for Python, ESLint for the browser code
 make test     # Python tests for training, Node tests for the browser scorer
 make serve    # http://localhost:8000
 ```
 
 `training/recsys.py` holds the data split, the three models, the evaluation and the export.
-`site/recommender.js` is the browser scorer, shared by the page and the Node tests. Every push
-to `main` runs the tests, checks the shipped model files, and deploys `site/` to GitHub Pages.
+`site/recommender.js` is the browser scorer, shared by the page and the Node tests. Every pull
+request runs both linters, the tests and a consistency check on the shipped model files; every push
+to `main` also deploys `site/` to GitHub Pages. Dependabot proposes monthly dependency updates.
 
 ## Licence
 
